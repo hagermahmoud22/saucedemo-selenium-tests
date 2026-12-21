@@ -1,6 +1,8 @@
 package com.swagLabs.tests;
 
+import com.swagLabs.drivers.DriverManager;
 import com.swagLabs.pages.loginPage;
+import com.swagLabs.utils.BrowserActions;
 import org.openqa.selenium.PageLoadStrategy;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.edge.EdgeDriver;
@@ -21,7 +23,7 @@ public class loginTest {
         new loginPage(driver).enterUsername("standard_user")
                 .enterPassword("secret_sauce")
                 .clickOnLoginButton()
-                .assertSuccess();
+                .assertSuccessLogin();
     }
 
     @Test
@@ -30,7 +32,7 @@ public class loginTest {
         new loginPage(driver).enterUsername("stan_user")
                 .enterPassword("secreuce")
                 .clickOnLoginButton()
-                .assertUnSuccess();
+                .assertUnSuccessLogin();
     }
 
     //configuration
@@ -38,16 +40,14 @@ public class loginTest {
     @BeforeMethod
     public void setUp()
     {
-        EdgeOptions options = new EdgeOptions();
-        options.addArguments("start-maximized");
-        options.setPageLoadStrategy(PageLoadStrategy.NORMAL);
-        driver = new EdgeDriver(options);
+
+        driver = DriverManager.createInstance("edge");
         new loginPage(driver).navigateToLoginPage();
     }
 
     @AfterMethod
     public void tearDown()
     {
-        driver.quit();
+        BrowserActions.closeBrowser(DriverManager.getDriver());
     }
 }

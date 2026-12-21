@@ -16,6 +16,7 @@ public class Waits {
     // wait for element to present
     public static WebElement waitForElementPresent(WebDriver driver, By locator)
     {
+        LogsUtil.info("Waiting for Element: ", locator.toString());
         return new WebDriverWait(driver, Duration.ofSeconds(10))
                 .until(driver1 ->
                         driver1.findElement(locator));
@@ -24,6 +25,7 @@ public class Waits {
     // wait for element to be visible
     public static WebElement waitForElementVisible(WebDriver driver, By locator)
     {
+        LogsUtil.info("Waiting for Element: ", locator.toString());
         return new WebDriverWait(driver, Duration.ofSeconds(10))
                 .until(driver1 ->
                 {
@@ -36,6 +38,7 @@ public class Waits {
     // wait for element to be clickable
     public static WebElement waitForElementClickable(WebDriver driver, By locator)
     {
+        LogsUtil.info("Waiting for Element: ", locator.toString());
         return new WebDriverWait(driver, Duration.ofSeconds(10))
                 .until(driver1 ->
                         {
