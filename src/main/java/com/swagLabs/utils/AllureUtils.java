@@ -31,5 +31,14 @@ public class AllureUtils {
             LogsUtil.error("Failed to attach logs to Allure report: " + e.getMessage());
         }
         }
+
+        public static void attachScreenshotToAllure(String screenshotName, String screenshotPath){
+        try {
+            Allure.addAttachment(screenshotName, Files.newInputStream(Path.of(screenshotPath)));
+        }
+        catch (IOException e) {
+        LogsUtil.error("Failed to attach screenshot to Allure report: " + e.getMessage());
+        }
+        }
     }
 

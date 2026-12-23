@@ -5,6 +5,7 @@ import com.swagLabs.pages.loginPage;
 import com.swagLabs.utils.AllureUtils;
 import com.swagLabs.utils.BrowserActions;
 import com.swagLabs.utils.FilesUtils;
+import com.swagLabs.utils.ScreenshotsUtils;
 import org.openqa.selenium.PageLoadStrategy;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.edge.EdgeDriver;
@@ -37,6 +38,7 @@ public class loginTest {
                 .enterPassword("secreuce")
                 .clickOnLoginButton()
                 .assertUnSuccessLogin();
+        ScreenshotsUtils.takeScreenshot("Unsuccessful-Login");
     }
 
     //configuration
