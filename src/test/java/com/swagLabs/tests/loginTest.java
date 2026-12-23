@@ -2,16 +2,20 @@ package com.swagLabs.tests;
 
 import com.swagLabs.drivers.DriverManager;
 import com.swagLabs.pages.loginPage;
+import com.swagLabs.utils.AllureUtils;
 import com.swagLabs.utils.BrowserActions;
+import com.swagLabs.utils.FilesUtils;
 import org.openqa.selenium.PageLoadStrategy;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeMethod;
-import org.testng.annotations.Test;
+import org.testng.annotations.*;
+
+import java.io.File;
 
 public class loginTest {
+
+    File allure_results = new File("test-outputs/allure-results");
 
     //variables
     private WebDriver driver;
@@ -37,6 +41,11 @@ public class loginTest {
 
     //configuration
 
+    @BeforeSuite
+    public void beforeSuite(){
+        FilesUtils.deleteFiles(allure_results);
+    }
+
     @BeforeMethod
     public void setUp()
     {
@@ -49,5 +58,10 @@ public class loginTest {
     public void tearDown()
     {
         BrowserActions.closeBrowser(DriverManager.getDriver());
+    }
+
+    @AfterClass
+    public void afterClass(){
+        AllureUtils.attachLogsToAllureReport();
     }
 }
