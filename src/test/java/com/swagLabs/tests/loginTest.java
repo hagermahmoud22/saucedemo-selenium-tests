@@ -39,6 +39,8 @@ public class loginTest {
                 .clickOnLoginButton()
                 .assertUnSuccessLogin();
         ScreenshotsUtils.takeScreenshot("Unsuccessful-Login");
+        AllureUtils.attachScreenshotToAllure("Unsuccessful-Login",
+                "test-outputs/screenshots/Unsuccessful-Login.png");
     }
 
     //configuration
